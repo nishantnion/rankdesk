@@ -4,7 +4,7 @@ How it works, in short: the app asks Android for a Google ID token for the **web
 `VITE_GOOGLE_CLIENT_ID` the website and the backend use) and posts it to `POST /api/auth/google`. The backend is
 the same as for the website and did not change.
 
-Google only hands a token to an app it recognises. It recognises the app by **package name** (`in.parikshapro.app`)
+Google only hands a token to an app it recognises. It recognises the app by **package name** (`in.rankdeskai.app`)
 plus the **SHA-1 of the key that signed the APK**. GitHub used to sign every APK with a new random debug key, so the
 SHA-1 changed on every build and Google refused ("developer error 10"). The fix is one fixed key, kept in GitHub
 secrets. You do this setup once.
@@ -69,7 +69,7 @@ client (`812890342640-...`):
 
 1. **Create credentials, OAuth client ID**.
 2. Application type **Android**. Name: `RankDesk Android`.
-3. Package name: `in.parikshapro.app`
+3. Package name: `in.rankdeskai.app`
 4. SHA-1 certificate fingerprint: the SHA1 line from step 1. Create.
 5. In the menu **Google Auth Platform**, check two pages:
    - **Audience**: user type **External**. If the publishing status is **Testing**, add every Google account you will

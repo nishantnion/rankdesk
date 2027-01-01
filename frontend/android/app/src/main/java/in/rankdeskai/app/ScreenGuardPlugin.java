@@ -1,4 +1,4 @@
-package in.parikshapro.app;
+package in.rankdeskai.app;
 
 import android.view.WindowManager;
 

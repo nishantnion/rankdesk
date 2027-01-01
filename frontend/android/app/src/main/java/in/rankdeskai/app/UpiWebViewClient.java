@@ -1,4 +1,4 @@
-package in.parikshapro.app;
+package in.rankdeskai.app;
 
 import android.content.ActivityNotFoundException;
 import android.content.Context;
