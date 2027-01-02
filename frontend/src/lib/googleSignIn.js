@@ -46,3 +46,10 @@ export const nativeGoogleErrorMessage = (err) => {
   if (/network|time(d)? ?out|unable to resolve|unknownhost|unreachable|connection|offline|internet/i.test(msg)) return 'Could not reach Google. Check your connection and try again.';
   return 'Google sign-in failed. Please try again.';
 };
+
+// A "cancel" that comes back within a moment of the tap was not the student closing the chooser: Android reports an unregistered signing key (SHA-1 / package) that way,
+// so saying nothing left them with a button that silently did nothing. A real close takes the student longer than this. null = say nothing.
+export const FAST_CANCEL_MS = 2500;
+export const nativeGoogleFastCancelMessage = (err, elapsedMs) => (nativeGoogleErrorMessage(err) === null && elapsedMs >= 0 && elapsedMs < FAST_CANCEL_MS
+  ? "Google closed the sign-in straight away. This build may not be registered with Google yet. Use your email and password for now."
+  : null);

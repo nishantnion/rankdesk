@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { useAuth } from '../hooks/useAuth';
 import { IS_NATIVE } from '../config';
-import { GSI_SRC, GSI_SCALE, googleEnabled, buttonWidth, googleErrorMessage, nativeGoogleErrorMessage } from '../lib/googleSignIn';
+import { GSI_SRC, GSI_SCALE, googleEnabled, buttonWidth, googleErrorMessage, nativeGoogleErrorMessage, nativeGoogleFastCancelMessage } from '../lib/googleSignIn';
 
 // "Continue with Google", ID-token flow. On the web Google Identity Services draws the button; in the Android app a button of ours opens the
 // system account chooser (Credential Manager, lib/nativeGoogle.js). Both end in a Google ID token whose audience is the WEB client id, posted to
@@ -135,7 +135,7 @@ function NativeInner({ referralCode, targetExams, consent }) {
 
   const start = async () => {
     if (running.current) return;
-    running.current = true; setBusy(true);
+    running.current = true; setBusy(true); const t0 = Date.now();
     try {
       const { nativeGoogleIdToken } = await import('../lib/nativeGoogle'); // the plugin never reaches the web bundle's first load
       const idToken = await nativeGoogleIdToken(CLIENT_ID);
@@ -143,7 +143,7 @@ function NativeInner({ referralCode, targetExams, consent }) {
       toast.success('Welcome! 👋'); // the page's own <Navigate> takes them on, exactly as after a password sign-in
     } catch (err) {
       // axios errors come from our own server (same text as on the web); anything else is the Google side.
-      const msg = err?.isAxiosError ? googleErrorMessage(err) : nativeGoogleErrorMessage(err);
+      const msg = err?.isAxiosError ? googleErrorMessage(err) : (nativeGoogleErrorMessage(err) || nativeGoogleFastCancelMessage(err, Date.now() - t0));
       if (msg) toast.error(msg);
     }
     running.current = false; setBusy(false);
