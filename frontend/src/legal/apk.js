@@ -2,12 +2,12 @@
 // To publish a new build, update THIS file and drop the APK at public/downloads/rankdesk.apk (docs/publish-apk.md).
 // While `available` is false the page shows "Coming soon" and no download button.
 export const APK = {
-  available: false,
+  available: true,
   url: '/downloads/rankdesk.apk',
-  version: null,     // short git sha of the build, e.g. 'a1b2c3d'
-  sizeMb: null,      // number, e.g. 14.2
-  builtOn: null,     // ISO date, e.g. '2026-12-26'
-  sha256: null,      // 64 lowercase hex characters of rankdesk.apk
+  version: '6e9b06a',    // short git sha of the build, e.g. 'a1b2c3d'
+  sizeMb: 6.5,     // number, e.g. 14.2
+  builtOn: '2027-01-01',    // ISO date, e.g. '2026-12-26'
+  sha256: '0e3bb7145f33d97eb370b36b466cfba3c20ce5c4effb82a1151b9403a4be7790',     // 64 lowercase hex characters of rankdesk.apk
 };
 export const MIN_ANDROID = { sdk: 24, name: 'Android 7.0' };   // minSdkVersion in android/variables.gradle
 export const UNAVAILABLE_TEXT = 'The Android app file is not published yet. Please check back soon, or use RankDesk in your phone browser.';
