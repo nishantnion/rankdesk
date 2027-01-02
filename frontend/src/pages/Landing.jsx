@@ -20,6 +20,7 @@ import imgSections from '../assets/landing/result-sections.webp';
 import imgTukka from '../assets/landing/tukka-meter.webp';
 import imgReview from '../assets/landing/question-review.webp';
 import imgMistakes from '../assets/landing/mistakes-practice.webp';
+import { APK, apkReady } from '../legal/apk';
 import '../styles/screens-landing.css';
 
 // The public front door at "/" for a signed-out visitor on the WEB (routes.jsx; the Android app never shows it).
@@ -29,8 +30,9 @@ import '../styles/screens-landing.css';
 // demo data (assets/landing, 780x1688 = 2x of a 390x844 phone), so every one is captioned as a sample.
 // It carries no proprietorship details (constitution, owner name, address, phone, grievance officer): those stay on the legal pages.
 
-// An optional direct-download link for the Android app (a build hosted by us). Unset: the button and every mention of an APK are absent.
-const APK_URL = /^https:\/\//.test(import.meta.env.VITE_APK_URL || '') ? import.meta.env.VITE_APK_URL : '';
+// The direct-download link for the Android app: the APK we host (legal/apk.js, once published), or an optional https VITE_APK_URL override.
+// Neither: the button and every mention of an APK are absent.
+const APK_URL = /^https:\/\//.test(import.meta.env.VITE_APK_URL || '') ? import.meta.env.VITE_APK_URL : apkReady() ? APK.url : '';
 
 // A phone on Android gets the app first; everyone else (desktop, iPhone) still gets the website sign-up first.
 const IS_ANDROID_WEB = typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent);
@@ -423,7 +425,7 @@ export default function Landing() {
                   <h2 id="app-h">Practise in the Android app</h2>
                   <p>Built for the phone: no browser bars, your tests fill the screen. Same account and same tests as the website.</p>
                   <a href={APK_URL} className="ld-btn" rel="noopener"><Download size={18} aria-hidden="true" /> Get the Android app</a>
-                  <p className="ld-hint">Direct download of the app file. Android may ask you to allow installs from your browser. No phone to hand? <Link to="/register">Use the website</Link>.</p>
+                  <p className="ld-hint">Direct download of the app file. Android may ask you to allow installs from your browser. <Link to="/download">Install steps</Link>. No phone to hand? <Link to="/register">Use the website</Link>.</p>
                 </> : <>
                   <h2 id="app-h">Works on your phone</h2>
                   <p>Open this site in any phone browser, log in, and practise. Nothing to install.</p>
