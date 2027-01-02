@@ -1,7 +1,7 @@
 // Run: npm run test:unit --prefix frontend   (node --test, no extra dependency)
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { googleEnabled, buttonWidth, googleErrorMessage, GSI_SCALE, idTokenFrom, nativeGoogleErrorMessage, nativeGoogleFastCancelMessage, NO_ID_TOKEN } from '../googleSignIn.js';
+import { googleEnabled, buttonWidth, googleErrorMessage, GSI_SCALE, idTokenFrom, nativeGoogleErrorMessage, nativeGoogleCancelMessage, NO_ID_TOKEN } from '../googleSignIn.js';
 
 test('googleEnabled: needs a client id built in, on the web and in the Android app alike', () => {
   assert.equal(googleEnabled('abc.apps.googleusercontent.com'), true);
@@ -72,10 +72,10 @@ test('googleErrorMessage: server text when there is one, a network message when 
   assert.match(googleErrorMessage({ response: { status: 502, data: '<html>' } }), /failed/);
 });
 
-test('nativeGoogleFastCancelMessage: a cancel right after the tap is reported, a slow one (the student closing it) and real errors are not', () => {
-  const cancel = { message: 'Google Sign-In cancelled by user', code: 'USER_CANCELLED' };
-  assert.match(nativeGoogleFastCancelMessage(cancel, 300), /closed the sign-in straight away/);
-  assert.equal(nativeGoogleFastCancelMessage(cancel, 9000), null);
-  assert.equal(nativeGoogleFastCancelMessage(cancel, -1), null);
-  assert.equal(nativeGoogleFastCancelMessage({ message: 'No credentials available' }, 300), null);   // already has its own message
+test('nativeGoogleCancelMessage: a cancel gets a neutral line; every other error keeps its own message (and gets none from this helper)', () => {
+  assert.match(nativeGoogleCancelMessage({ message: 'Google Sign-In cancelled by user', code: 'USER_CANCELLED' }), /closed before it finished/);
+  assert.match(nativeGoogleCancelMessage({ code: 'USER_CANCELLED' }), /closed before it finished/);
+  assert.equal(nativeGoogleCancelMessage({ message: 'No credentials available' }), null);
+  assert.equal(nativeGoogleCancelMessage({ message: 'Google Sign-In failed: Account reauth failed [16]' }), null);
+  assert.equal(nativeGoogleCancelMessage({ code: 'NO_ID_TOKEN' }), null);
 });
