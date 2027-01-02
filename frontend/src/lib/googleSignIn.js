@@ -46,3 +46,9 @@ export const nativeGoogleErrorMessage = (err) => {
   if (/network|time(d)? ?out|unable to resolve|unknownhost|unreachable|connection|offline|internet/i.test(msg)) return 'Could not reach Google. Check your connection and try again.';
   return 'Google sign-in failed. Please try again.';
 };
+
+// A "cancel" is also how Android reports a signing key (SHA-1 / package) that Google does not know, and JS cannot tell that from the student
+// pressing Back. Saying nothing left a button that silently did nothing, so a cancel now gets one line that is true in both cases.
+export const nativeGoogleCancelMessage = (err) => (nativeGoogleErrorMessage(err) === null
+  ? "Google sign-in closed before it finished. Try again, or use your email and password."
+  : null);

@@ -1,7 +1,7 @@
 // Run: npm run test:unit --prefix frontend   (node --test, no extra dependency)
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { googleEnabled, buttonWidth, googleErrorMessage, GSI_SCALE, idTokenFrom, nativeGoogleErrorMessage, NO_ID_TOKEN } from '../googleSignIn.js';
+import { googleEnabled, buttonWidth, googleErrorMessage, GSI_SCALE, idTokenFrom, nativeGoogleErrorMessage, nativeGoogleCancelMessage, NO_ID_TOKEN } from '../googleSignIn.js';
 
 test('googleEnabled: needs a client id built in, on the web and in the Android app alike', () => {
   assert.equal(googleEnabled('abc.apps.googleusercontent.com'), true);
@@ -70,4 +70,12 @@ test('googleErrorMessage: server text when there is one, a network message when 
   assert.equal(googleErrorMessage({ response: { status: 429, data: { error: 'Too many auth attempts' } } }), null);
   assert.match(googleErrorMessage({ response: { status: 500, data: {} } }), /failed/);
   assert.match(googleErrorMessage({ response: { status: 502, data: '<html>' } }), /failed/);
+});
+
+test('nativeGoogleCancelMessage: a cancel gets a neutral line; every other error keeps its own message (and gets none from this helper)', () => {
+  assert.match(nativeGoogleCancelMessage({ message: 'Google Sign-In cancelled by user', code: 'USER_CANCELLED' }), /closed before it finished/);
+  assert.match(nativeGoogleCancelMessage({ code: 'USER_CANCELLED' }), /closed before it finished/);
+  assert.equal(nativeGoogleCancelMessage({ message: 'No credentials available' }), null);
+  assert.equal(nativeGoogleCancelMessage({ message: 'Google Sign-In failed: Account reauth failed [16]' }), null);
+  assert.equal(nativeGoogleCancelMessage({ code: 'NO_ID_TOKEN' }), null);
 });
